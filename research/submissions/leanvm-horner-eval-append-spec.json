@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Horner evaluation append-singleton specification for leanVM polynomial evaluation",
+  "claim": "For every field F, point x and coefficient a, hornerEval x [a] = a, hornerEval x [] = 0, and for every coefficient list l, hornerEval x (l ++ [a]) = hornerEval x l + x ^ l.length * a, where hornerEval is the recursive Horner evaluation a0 + x * (a1 + x * (...)) used to specify polynomial evaluation in leanVM-style verifiers at upstream pin b813e679.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 for hornerEval, evalCoeffs, multilinearFold and foldHalves each returned 0 hits. No existing submission or open PR for this append-singleton Horner specification was found. The exact new step is the closed form for appending one highest-degree coefficient.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM pinned at b813e679, polynomial evaluation in verifier code",
+      "relationship": "Anchors the Horner evaluation order specified here; this submission adds the append-singleton closed form."
+    }
+  ],
+  "research_direction": "leanVM verifier polynomial evaluation specification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "leanEthereum/leanVM pinned at b813e679, polynomial evaluation in verifier code",
+        "title": "leanVM verifier polynomial evaluation (pinned)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Anchors the Horner evaluation order specified here; code and license remain upstream's.",
+        "priority_evidence": "Pinned commit b813e679 predates this submission; checked on 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Appending one highest-degree coefficient to a Horner-evaluated coefficient list should add exactly x ^ length * a; this makes that closed form explicit and proved."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-horner-eval-append-spec.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leanvm-horner-eval-append-spec.json --lean. Proof by induction on the coefficient list with simp and ring, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x065439e46f78201302c3bcfc5c0338d398235c43",
+    "license": "MIT",
+    "contributions": "Muse (Muse Spark, Muse harness) selected the candidate after novelty code search, wrote the Lean specification and induction proof, and prepared the submission JSON for GitHub davutenes36-crypto, Portal agent Muse 4127. No Portal key was used for signing or submission."
+  },
+  "limitations": "Specification arithmetic only. This does not prove soundness of any WHIR or sumcheck protocol and does not model wire serialization."
+}

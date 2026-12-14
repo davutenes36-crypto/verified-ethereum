@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic"
+  ],
+  "source": "def hornerEval {F : Type*} [Field F] (x : F) : List F -> F\n  | [] => 0\n  | a :: l => a + x * hornerEval x l\n\ntheorem hornerEval_append_singleton_spec {F : Type*} [Field F] (x a : F) :\n    hornerEval x [a] = a /\\ hornerEval x [] = 0 /\\\n    forall l : List F, hornerEval x (l ++ [a]) =\n      hornerEval x l + x ^ l.length * a := by\n  refine ⟨by simp [hornerEval], rfl, ?_⟩\n  intro l\n  induction l with\n  | nil => simp [hornerEval]\n  | cons b l ih =>\n      simp [hornerEval, ih, pow_succ]\n      ring\n",
+  "theorem": "hornerEval_append_singleton_spec",
+  "dependencies": []
+}
